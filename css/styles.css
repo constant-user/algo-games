@@ -266,6 +266,23 @@ h1, h2, h3 {
 }
 .section-head p { color: var(--muted); margin: 0; font-size: 16px; font-weight: 600; }
 
+/* ссылка на отдельный сайт живого рейтинга */
+.live-line { margin-top: 14px; }
+.live-link {
+  display: inline-block;
+  background: var(--acid);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  padding: 9px 15px;
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.live-link:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
 .chips { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 22px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {

@@ -230,6 +230,29 @@ as $$
   ) x;
 $$;
 
+-- ---------- полный рейтинг для «живого» сайта (все игроки + очки по играм) ----------
+-- Отдельный сайт https://constant-user.github.io/algo-games-rating/ опрашивает
+-- эту функцию каждые 2 секунды и показывает изменения в реальном времени:
+-- кто пришёл, кто сколько набрал и в какой игре.
+
+create or replace function api_rating()
+returns json
+language sql security definer
+set search_path = public, extensions
+as $$
+  select coalesce(json_agg(x order by x.total desc, x.nick asc), '[]'::json)
+  from (
+    select u.nick,
+           coalesce(sum(s.score), 0)::integer as total,
+           count(s.game)::integer as games,
+           coalesce(json_object_agg(s.game, s.score)
+                     filter (where s.game is not null), '{}'::json) as scores
+      from users u
+      left join scores s on s.nick_lower = u.nick_lower
+     group by u.nick, u.nick_lower
+  ) x;
+$$;
+
 -- ---------- доступ для клиентов (anon-ключ сайта) ----------
 
 grant execute on function api_register(text, text) to anon, authenticated, service_role;
@@ -239,6 +262,7 @@ grant execute on function api_unregister(text)      to anon, authenticated, serv
 grant execute on function api_submit(text, text, integer) to anon, authenticated, service_role;
 grant execute on function api_my_scores(text)       to anon, authenticated, service_role;
 grant execute on function api_leaderboard()         to anon, authenticated, service_role;
+grant execute on function api_rating()              to anon, authenticated, service_role;
 
 -- перезагрузить кэш схемы PostgREST
 notify pgrst, 'reload schema';
