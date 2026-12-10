@@ -208,6 +208,9 @@ end;
 $$;
 
 -- ---------- таблица лидеров (публичная) ----------
+-- Показывает ВСЕХ зарегистрированных игроков (без очков — с нулём),
+-- сверху — по сумме очков. ORDER BY внутри подзапроса обязателен:
+-- именно он отбирает реальный топ-10 до агрегации.
 
 create or replace function api_leaderboard()
 returns json
@@ -217,11 +220,12 @@ as $$
   select coalesce(json_agg(x order by x.total desc, x.nick asc), '[]'::json)
   from (
     select u.nick,
-           sum(s.score)::integer as total,
-           count(*)::integer     as games
-      from scores s
-      join users u on u.nick_lower = s.nick_lower
+           coalesce(sum(s.score), 0)::integer as total,
+           count(s.game)::integer             as games
+      from users u
+      left join scores s on s.nick_lower = u.nick_lower
      group by u.nick, u.nick_lower
+     order by total desc, u.nick asc
      limit 10
   ) x;
 $$;
