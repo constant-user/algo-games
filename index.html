@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f1a" />
+<meta name="description" content="АлгоИгры — 3 интерактивные мини-игры (лабиринт с BFS/DFS, башня Ханой, жадный алгоритм), чтобы познакомиться с алгоритмами без скучной теории. Работает на телефоне и компьютере." />
+<title>АлгоИгры — алгоритмы и структуры данных играючи</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="logo-ic">🧠</span> АлгоИгры</a>
+    <nav class="nav-links">
+      <a href="#games">Игры</a>
+      <a href="#rating">Рейтинг</a>
+    </nav>
+    <div class="auth-area" id="auth-area"></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>3 мини-игры ● лабиринт ● башня Ханой ● жадный алгоритм ● учись, играя ● телефон и ПК ●</span>
+    <span>3 мини-игры ● лабиринт ● башня Ханой ● жадный алгоритм ● учись, играя ● телефон и ПК ●</span>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero container">
+    <div class="hero-text">
+      <span class="hero-badge">3 мини-игры · 0 скучных лекций</span>
+      <h1>Алгоритмы и структуры данных — <span class="grad">играючи</span></h1>
+      <p class="hero-sub">Забудь про сухую теорию. Ты сам проходишь лабиринт с BFS и DFS, переносишь башню Ханой и сдаёшь сдачу жадным алгоритмом — на телефоне или на компьютере.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-goto="#games">Выбрать игру</button>
+        <button class="btn" data-goto="#rating">🏆 Таблица лидеров</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>мини-игры</span></div>
+        <div class="stat"><b>3</b><span>темы: графы, рекурсия, жадность</span></div>
+        <div class="stat"><b>2</b><span>устройства: ПК и телефон</span></div>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="hp-head"><span class="hp-dot"></span><span class="hp-title">maze-bfs.js</span><span class="pill pill-green">O(V+E)</span></div>
+      <div class="hp-bars" id="hp-bars"></div>
+      <div class="hp-foot"><span>обход графа</span><span class="hp-ok">✓ путь найден</span></div>
+    </div>
+  </section>
+
+  <section class="section container" id="games">
+    <div class="section-head">
+      <h2>Выбери свою игру</h2>
+      <p>Каждая игра — это маленький алгоритм, который можно потрогать руками.</p>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">Все</button>
+      <button class="chip" data-cat="graph">Графы</button>
+      <button class="chip" data-cat="struct">Структуры данных</button>
+      <button class="chip" data-cat="algo">Алгоритмы</button>
+    </div>
+    <div class="games-grid" id="games-grid"></div>
+  </section>
+
+  <section class="section container" id="rating">
+    <div class="section-head">
+      <h2>Рейтинг игроков</h2>
+      <p>Лучшие результаты по трём играм. Играть можно без регистрации — но в таблицу попадут только зарегистрированные.</p>
+    </div>
+    <div class="rating-wrap">
+      <div class="lb">
+        <div class="lb-head"><span>Место</span><span>Игрок</span><span>Очки</span><span>Игр</span></div>
+        <div id="lb-body"></div>
+      </div>
+      <div class="my-block">
+        <div class="my-title">Мои результаты</div>
+        <div class="my-grid" id="my-grid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>🧠 АлгоИгры — учись, играя</span>
+    <span class="footer-muted">Работает на телефоне и компьютере · 2026</span>
+  </div>
+</footer>
+
+<div class="game-overlay" id="overlay" hidden>
+  <div class="game-panel" role="dialog" aria-modal="true">
+    <div class="game-topbar">
+      <span class="game-topbar-ic" id="ov-ic">🎮</span>
+      <span class="game-topbar-title" id="ov-title">Игра</span>
+      <button class="icon-btn" id="ov-close" aria-label="Закрыть игру">✕</button>
+    </div>
+    <div class="game-stage" id="stage"></div>
+  </div>
+</div>
+
+<div class="auth-overlay" id="auth-overlay" hidden>
+  <div class="auth-panel" role="dialog" aria-modal="true" aria-label="Регистрация и вход">
+    <div class="auth-top">
+      <span>Аккаунт игрока</span>
+      <button class="icon-btn" id="auth-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="auth-body">
+      <div class="tabs" id="auth-tabs">
+        <button class="tab active" data-mode="login">Вход</button>
+        <button class="tab" data-mode="register">Регистрация</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label class="field">Ник
+          <input id="f-nick" type="text" maxlength="16" autocomplete="username" placeholder="AlgoHero">
+        </label>
+        <label class="field">Пароль
+          <input id="f-pass" type="password" maxlength="64" autocomplete="current-password" placeholder="••••••">
+        </label>
+        <div class="msg" id="auth-msg" hidden></div>
+        <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Войти</button>
+      </form>
+      <p class="auth-note">Аккаунты и результаты хранятся локально в этом браузере — никаких серверов и передачи данных.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/rating.js"></script>
+<script src="js/games/maze.js"></script>
+<script src="js/games/hanoi.js"></script>
+<script src="js/games/coins.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* ============ Общие элементы игр (необрутализм) ============ */
+.g-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--line);
+  border-radius: 10px;
+  padding: 7px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.ctl select, .ctl input[type="number"] {
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--acid);
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  padding: 6px 8px;
+}
+.ctl input[type="range"] { accent-color: var(--pink); width: 110px; }
+.ctl-range span { color: var(--pink); min-width: 18px; text-align: center; font-weight: 900; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab {
+  font: inherit;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.tab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.tab:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.tab.active { background: var(--ink); color: var(--acid); }
+.tab:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.pane.hidden { display: none; }
+
+.msg {
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--card);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.msg.good { background: var(--lime); }
+.msg.bad { background: var(--pink); }
+.msg.win { background: var(--acid); }
+.msg.warn { background: var(--blue); color: #fff; }
+.msg.warn b { color: var(--acid); }
+
+.g-hint { color: var(--muted); font-size: 13.5px; font-weight: 600; margin: 12px 0 0; }
+
+.scoreboard { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.score-item {
+  background: var(--card);
+  border: var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  min-width: 96px;
+}
+.score-item b {
+  display: block;
+  font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  text-transform: none;
+}
+.score-item.hot b { color: var(--pink); }
+
+.stars { font-size: 30px; letter-spacing: 6px; margin: 8px 0; color: var(--orange); }
+
+.end-card {
+  text-align: center;
+  background: var(--card);
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 5vw, 34px);
+  margin-top: 16px;
+}
+.end-card h3 { font-size: 22px; }
+.end-card p { color: var(--muted); margin: 6px 0; font-size: 15px; font-weight: 600; }
+.end-card .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+/* ============ 1. Лабиринт ============ */
+.maze-wrap { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+.maze-grid {
+  flex: 1 1 320px;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  background: var(--ink);
+  border: var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  padding: 3px;
+  min-width: 280px;
+  touch-action: none;
+}
+.cell { aspect-ratio: 1; background: var(--card); transition: background 0.15s; }
+.cell.wall { background: var(--ink); }
+.cell.vis { background: var(--blue); }
+.cell.fro { background: var(--orange); }
+.cell.sol { background: var(--lime); }
+.cell.goal { background: var(--acid); }
+.cell.me { background: var(--pink); animation: mePulse 1s steps(2, end) infinite; }
+@keyframes mePulse { 50% { opacity: 0.55; } }
+.maze-side { flex: 0 1 300px; min-width: 260px; display: flex; flex-direction: column; gap: 14px; }
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 8px;
+  justify-content: center;
+  margin: 8px 0;
+}
+.dp {
+  font-size: 20px;
+  border: var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.dp:hover { background: var(--acid); }
+.dp:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.dp:disabled { opacity: 0.45; }
+.dp.up { grid-area: 1 / 2; }
+.dp.left { grid-area: 2 / 1; }
+.dp.mid { grid-area: 2 / 2; font-size: 15px; background: var(--acid); }
+.dp.right { grid-area: 2 / 3; }
+.dp.down { grid-area: 3 / 2; }
+
+/* ============ 2. Башня Ханой ============ */
+.hanoi { display: flex; gap: 14px; align-items: flex-end; justify-content: center; min-height: 290px; }
+.peg {
+  flex: 1;
+  max-width: 190px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 6px 0;
+  min-height: 265px;
+  background: var(--card);
+  border: var(--line);
+  border-bottom: 8px solid var(--ink);
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s, background 0.12s;
+}
+.peg:hover { background: var(--acid); }
+.peg:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.disc {
+  height: 32px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ink);
+  transition: transform 0.15s;
+  animation: chipIn 0.25s ease;
+}
+.disc.top-picked { outline: 3px solid var(--pink); transform: translateY(-6px); box-shadow: 4px 4px 0 var(--ink); }
+.hanoi-info { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+
+/* ============ 3. Жадный кассир ============ */
+.coin-amount { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.coin-big {
+  font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  text-transform: uppercase;
+}
+.coin-big b {
+  background: var(--acid);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  padding: 0 10px;
+  border-radius: 8px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+.tray {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px;
+  border: 3px dashed var(--ink);
+  border-radius: 14px;
+  margin-top: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.tray-chip {
+  font-weight: 900;
+  font-size: 14px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--acid);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  animation: chipIn 0.25s ease;
+}
+.tray-empty { color: var(--muted); font-size: 13.5px; font-weight: 700; }
+.tray-total { margin-left: auto; font-weight: 900; font-size: 17px; }
+.coin-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.coin {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  font: inherit;
+  font-family: "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--acid);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.12s;
+}
+.coin:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--ink); background: var(--orange); }
+.coin:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+
+@keyframes chipIn { from { transform: scale(0.4); opacity: 0; } }
+
+/* ============ Адаптив игр под телефон ============ */
+@media (max-width: 760px) {
+  .maze-side { flex: 1 1 100%; }
+  .hanoi { min-height: 240px; }
+  .peg { min-height: 215px; }
+  .g-controls .btn { flex: 1 1 auto; }
+}
+@media (max-width: 420px) {
+  .score-item { min-width: 82px; padding: 7px 11px; }
+  .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(3, 58px); }
+  .coin { width: 68px; height: 68px; font-size: 17px; }
+  .ctl { box-shadow: 3px 3px 0 var(--ink); }
+}
