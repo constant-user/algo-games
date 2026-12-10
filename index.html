@@ -69,7 +69,7 @@
   <section class="section container" id="rating">
     <div class="section-head">
       <h2>Рейтинг игроков</h2>
-      <p>Лучшие результаты по трём играм. Играть можно без регистрации — но в таблицу попадут только зарегистрированные.</p>
+      <p>Лучшие результаты по трём играм — общий рейтинг для всех игроков. Играть можно без регистрации, но в таблицу попадут только зарегистрированные.</p>
     </div>
     <div class="rating-wrap">
       <div class="lb">
@@ -123,12 +123,13 @@
         <div class="msg" id="auth-msg" hidden></div>
         <button class="btn btn-primary auth-submit" type="submit" id="auth-submit">Войти</button>
       </form>
-      <p class="auth-note">Аккаунты и результаты хранятся локально в этом браузере — никаких серверов и передачи данных.</p>
+      <p class="auth-note">Аккаунты и очки хранятся на сервере — единый рейтинг для всех игроков. Пароли сохраняются только в виде необратимого хеша.</p>
     </div>
   </div>
 </div>
 
 <script src="js/app.js"></script>
+<script src="js/config.js"></script>
 <script src="js/rating.js"></script>
 <script src="js/games/maze.js"></script>
 <script src="js/games/hanoi.js"></script>
